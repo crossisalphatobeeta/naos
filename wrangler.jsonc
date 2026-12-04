@@ -1,0 +1,15 @@
+{
+  "name": "naoslearn",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [
+    { "name": "MAILER", "destination_address": "iamanexjose@gmail.com" }
+  ],
+  "observability": { "enabled": true }
+}

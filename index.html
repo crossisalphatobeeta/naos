@@ -848,7 +848,7 @@ footer h3{font:600 15px var(--sans);color:#fff;margin-bottom:8px}
 <script>
 {
 /* ================= SETTINGS: edit these ================= */
-const CONTACT_EMAIL = "";      // e.g. "hello@naoslearn.com". Enquiry forms are emailed here via FormSubmit.co
+const CONTACT_EMAIL = "hello@naoslearn.com";   // shown to visitors; forms are emailed through the site's own /api/enquiry (Cloudflare)
 const WHATSAPP = "";
 const ADMISSIONS = {year:"2027–28", seatsLeft:12};   // keep seatsLeft true: update it as places fill           // WhatsApp Business number, digits only with country code, e.g. "919876543210"
 /* Prices: base range per 60-minute one-to-one class in US dollars, by age group.
@@ -1219,10 +1219,9 @@ $('enq').addEventListener('submit', async e => {
     data[g.dataset.group] = v.join(', ');
   }
   const em = form.querySelector('input[type=email]'); if (em && em.value) data._replyto = em.value.trim();
-  if (!CONTACT_EMAIL) { say('err', 'Online booking opens soon, so this form can’t send yet. Please try again in a few days.'); return; }
   send.disabled = true; send.textContent = 'Sending…';
   try {
-    const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(CONTACT_EMAIL), {method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(data)});
+    const r = await fetch('/api/enquiry', {method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(data)});
     if (!r.ok) throw new Error(r.status);
     form.reset(); say('ok', forms[mode].ok); track('form_submit', {type:mode});
   } catch (err) {

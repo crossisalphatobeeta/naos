@@ -26,7 +26,8 @@ gtag('js',new Date());gtag('config','G-3MYYL5B651');
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23F2C46D' d='M16 1c1.2 8.6 6.4 13.8 15 15-8.6 1.2-13.8 6.4-15 15-1.2-8.6-6.4-13.8-15-15C9.6 14.8 14.8 9.6 16 1z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap"></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"EducationalOrganization","name":"NaosLearn","url":"https://naoslearn.com/","description":"One-to-one online tutoring for Indian children abroad, aged 5 to 16, taught by industry experts and rank holders.","areaServed":["US","GB","CA","AU","NZ","AE","SA","QA","IE","DE","NL","IN"],"knowsAbout":["Mathematics","Science","English","Computer Science","Artificial Intelligence","Coding"]}
 </script>
@@ -65,7 +66,7 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 16px var(--sans);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .18s ease,background .18s;white-space:nowrap}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:translateY(0) scale(.98)}
-.btn.go{background:var(--coral);color:#fff}
+.btn.go{background:var(--coral);color:var(--midnight)}
 .btn.go:hover{background:var(--coral-press)}
 .btn.line{border-color:currentColor;color:inherit;background:none}
 .btn.wa{background:#1F8F55;color:#fff}
@@ -234,6 +235,7 @@ textarea{min-height:120px;resize:vertical}
 .chips label:has(input:checked){border-color:var(--midnight);background:#e3e9f7}
 .chips input{width:18px;height:18px;min-height:0;accent-color:var(--midnight)}
 .quote{position:sticky;top:120px;background:var(--midnight);color:#fff;border-radius:28px;padding:clamp(24px,3vw,36px)}
+.quote .soft{color:#AEBAD3}
 .quote .big{font:400 clamp(36px,5vw,60px)/1.05 var(--serif);color:var(--gold);font-variant-numeric:tabular-nums}
 .quote .per{color:#AEBAD3;margin-top:6px}
 .quote dl{margin:24px 0 0;display:grid;gap:12px}
@@ -977,7 +979,7 @@ const topics = [
   {t:'Pattern recognition', s:'AI', work:'AI engineers and doctors use it to read medical scans.', lesson:'Training a small image model, then seeing why a doctor still checks what the AI finds.'}
 ];
 let cur = 0;
-$('topics').innerHTML = topics.map((x,i) => `<li><button role="tab" id="tp${i}" aria-selected="${i===0}" aria-controls="panel" tabindex="${i===0?0:-1}">${x.t}<small>${x.s}</small></button></li>`).join('');
+$('topics').innerHTML = topics.map((x,i) => `<li role="presentation"><button role="tab" id="tp${i}" aria-selected="${i===0}" aria-controls="panel" tabindex="${i===0?0:-1}">${x.t}<small>${x.s}</small></button></li>`).join('');
 const drawPanel = () => {
   const x = topics[cur], a = art[x.s];
   $('panel').innerHTML = `<div class="fade"><div class="art">${a ? `<img src="./${a}.webp" alt="" width="1400" height="1045">` : `<div class="type" aria-hidden="true">Aa</div>`}</div>

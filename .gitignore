@@ -1,2 +1,5 @@
 .wrangler
 node_modules
+nl-*.webp
+nl-*.jpg
+nl-*.mp4
